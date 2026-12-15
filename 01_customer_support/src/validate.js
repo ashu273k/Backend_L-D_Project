@@ -1,4 +1,4 @@
-export const ALLOWED_TONES = ["professional", "friendly", "applogetic"];
+export const ALLOWED_TONES = ["professional", "friendly", "apologetic"];
 
 const isNonBlankString = (v) => typeof v === "string" && v.trim().length > 0;
 

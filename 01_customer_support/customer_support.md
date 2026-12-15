@@ -35,12 +35,12 @@ Illustrative response (HTTP 200):
 
 ## Requirements
 
-- [ ] Use the native Gemini SDK and a reusable model client.
-- [ ] Provide the company policies as context.
-- [ ] Support professional, friendly and apologetic tones.
-- [ ] Validate all fields, including the allowed tones.
-- [ ] Do not invent policies, approvals or compensation.
-- [ ] Return only the final generated text in the response field.
+- [x] Use the native Gemini SDK and a reusable model client.
+- [x] Provide the company policies as context.
+- [x] Support professional, friendly and apologetic tones.
+- [x] Validate all fields, including the allowed tones.
+- [x] Do not invent policies, approvals or compensation.
+- [x] Return only the final generated text in the response field.
 
 ## Acceptance tests
 
@@ -84,4 +84,3 @@ Catch model/network errors and respond with a generic HTTP 502 message. Test the
 - Check that an invalid request never reaches the model.
 - Ask yourself: does the response promise an action the company has not actually taken?
 
-[Back to Week 1 index](README.md)
