@@ -33,7 +33,31 @@ A hands-on collection of backend AI engineering assignments based on the **[L&D 
 
 ## Current Assignment
 
-### Assignment 01 — AI Customer Support Assistant
+### Assignment 02 — AI Interview Feedback System
+
+**Week:** 1 · **Difficulty:** Easy–Medium · **Concept:** LangChain and Google Gemini
+
+An Express API that evaluates a technical interview answer and returns a score, verdict, strengths, missing concepts, an improved answer, and a follow-up question. Candidate and reference text are kept separate from the evaluator instructions.
+
+**Implemented concepts**
+
+- LangChain `ChatGoogle` integration
+- Reusable model client
+- Express JSON API
+- Input validation before model calls
+- Difficulty-aware interview rubric
+- Prompt instruction and data separation
+- Candidate prompt-injection neutralization
+- Optional reference-answer support
+- Model timeout and upstream error handling
+
+**Detailed README:** [02_Interviewer_evaluator/README.md](./02_Interviewer_evaluator/README.md)
+
+**Source assignment:** [02-AIInterviewFeedback-System.md](./02_Interviewer_evaluator/02-AIInterviewFeedback-System.md)
+
+---
+
+### Previous Assignment 01 — AI Customer Support Assistant
 
 **Week:** 1 · **Difficulty:** Easy · **Concept:** Google Gemini SDK
 
@@ -70,6 +94,19 @@ Backend_L-D_Project/
 │   ├── .env.example           # Environment variable template
 │   ├── package.json
 │   └── package-lock.json
+├── 02_Interviewer_evaluator/
+│   ├── src/
+│   │   ├── app.js             # Express app and evaluation route
+│   │   ├── llm.js             # Reusable LangChain Gemini client
+│   │   ├── prompt.js          # Rubric and prompt construction
+│   │   ├── server.js          # Server entrypoint
+│   │   └── validate.js        # Request validation
+│   ├── test/
+│   │   └── app.test.js        # Validation and route tests
+│   ├── README.md
+│   ├── .env.example
+│   ├── package.json
+│   └── package-lock.json
 └── README.md
 ```
 
@@ -86,7 +123,7 @@ Backend_L-D_Project/
 ### 1. Open the assignment
 
 ```bash
-cd 01_customer_support
+cd 02_Interviewer_evaluator
 ```
 
 ### 2. Install dependencies
@@ -107,8 +144,9 @@ Update `.env` with your own values:
 
 ```env
 GEMINI_API_KEY=your_key_here
-GEMINI_MODEL=your_model_name
-PORT=3000
+GEMINI_MODEL=gemini-2.0-flash
+PORT=8084
+MODEL_TIMEOUT_MS=30000
 ```
 
 > Never commit your real API key or `.env` file.
@@ -116,22 +154,62 @@ PORT=3000
 ### 4. Start the server
 
 ```bash
-node src/server.js
+npm start
 ```
 
-The API will be available at `http://localhost:3000`.
+The API will be available at `http://localhost:8084`.
 
 ### Optional connectivity test
 
 ```bash
-node test.js
+npm test
 ```
 
 ---
 
 ## API
 
-### Generate a support reply
+### Assignment 02: Evaluate an interview answer
+
+```http
+POST /interview/evaluate
+Content-Type: application/json
+```
+
+**Request**
+
+```json
+{
+  "topic": "JavaScript",
+  "difficulty": "beginner",
+  "question": "What is a closure in JavaScript?",
+  "candidateAnswer": "A closure is when a function is inside another function.",
+  "referenceAnswer": "A closure gives a function access to variables in its lexical environment."
+}
+```
+
+**Successful response**
+
+```json
+{
+  "response": "Score: 7/10\nVerdict: Mostly correct\nStrengths: You identified nested functions.\nMissing concepts: Lexical scope and retained variable access.\nImproved answer: A closure is a function that retains access to its lexical environment.\nFollow-up: Explain a practical use case for closures."
+}
+```
+
+**Example request**
+
+```bash
+curl -X POST http://localhost:8084/interview/evaluate \
+  -H "Content-Type: application/json" \
+  -d '{
+    "topic": "JavaScript",
+    "difficulty": "beginner",
+    "question": "What is a closure in JavaScript?",
+    "candidateAnswer": "A closure is when a function is inside another function."
+  }'
+```
+
+### Assignment 01: Generate a support reply
 
 ```http
 POST /support/reply
@@ -190,7 +268,7 @@ curl -X POST http://localhost:3000/support/reply \
 ### Week 1 — AI SDKs and Agents
 
 - [x] 01 — AI Customer Support Assistant
-- [ ] 02 — AI Interview Feedback System
+- [x] 02 — AI Interview Feedback System
 - [ ] 03 — AI Career Research Assistant
 - [ ] 04 — AI University Helpdesk Agent
 - [ ] 05 — AI Smart Expense Assistant
