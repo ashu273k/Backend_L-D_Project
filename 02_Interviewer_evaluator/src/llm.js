@@ -6,7 +6,7 @@
  * route would rebuild the client on every call for no benefit.
  */
 
-import dotenv from "dotenv/config"; // loads .env into process.env
+import dotenv from "dotenv";// loads .env into process.env
 import { ChatGoogle } from "@langchain/google";
 
 dotenv.config();
@@ -17,11 +17,11 @@ if (!process.env.GEMINI_API_KEY) {
     throw new Error("Missing GEMINI_API_KEY. Copy .env.example to .env and set it.");
 }
 
-export const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+export const model = process.env.GEMINI_MODEL || process.env.GEMINI_MODEL_NAME || "gemini-2.0-flash";
 
 export const llm = new ChatGoogle({
     model,
-    apikey: process.env.GEMINI_API_KEY,
+    apiKey: process.env.GEMINI_API_KEY,
 
     // Lower temperature = less random sampling, so grading varies less between
     // runs. It does NOT make the grading more correct, and it never gurantees
