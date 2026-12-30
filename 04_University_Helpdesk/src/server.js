@@ -1,7 +1,8 @@
 import 'dotenv/config';
 import express from 'express';
 import { ChatGoogle } from '@langchain/google';
-import { createAgent, tool } from 'langchain';
+import { createAgent } from 'langchain';
+import { tool } from '@langchain/core/tools';
 import { z } from 'zod';
 
 export const universityInformation = [

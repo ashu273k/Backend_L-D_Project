@@ -7,11 +7,11 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@langchain/google": "^1.0.0",
-    "@langchain/tavily": "^1.0.0",
+    "@langchain/google": "^0.2.21",
+    "@langchain/tavily": "^1.2.1",
     "dotenv": "^16.4.5",
-    "express": "^5.1.0",
-    "langchain": "^1.0.0",
-    "zod": "^4.0.0"
+    "express": "^5.3.0",
+    "langchain": "^1.6.12",
+    "zod": "^4.6.7"
   }
 }

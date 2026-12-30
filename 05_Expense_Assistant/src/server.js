@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import express from 'express';import {ChatGoogle} from '@langchain/google';import {createAgent,tool} from 'langchain';import {z} from 'zod';
+import express from 'express';import {ChatGoogle} from '@langchain/google';import {createAgent} from 'langchain';import {tool} from '@langchain/core/tools';import {z} from 'zod';
 import {totalExpenses,categoryExpenses,expenseBreakdown,budgetStatus} from './expenses.js';
 export function makeApp(invoke){const app=express();app.use(express.json());app.post('/expenses/chat',async(req,res)=>{const v=z.object({prompt:z.string().trim().min(1)}).safeParse(req.body);if(!v.success)return res.status(400).json({error:'Invalid prompt'});try{const response=await invoke(v.data.prompt);return response?.trim()?res.json({response}):res.status(502).json({error:'Empty AI response'});}catch(e){console.error(e.message);return res.status(502).json({error:'AI unavailable'});}});return app;}
 export function buildAgent(){
