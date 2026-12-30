@@ -1,0 +1,16 @@
+{
+  "name": "university-helpdesk",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@langchain/google": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "langchain": "^1.0.0",
+    "zod": "^4.0.0"
+  }
+}
