@@ -1,0 +1,12 @@
+import mongoose from 'mongoose';
+const {Schema}=mongoose;
+const goalSchema=new Schema({title:{type:String,required:true},topics:{type:[String],required:true},deadline:{type:Date,required:true},hoursPerDay:{type:Number,required:true,min:0.25,max:24},proficiency:{type:String,required:true,enum:['Beginner','Intermediate','Advanced']}},{timestamps:true});
+const planSchema=new Schema({goalId:{type:Schema.Types.ObjectId,ref:'StudyGoal',required:true},generatedPlan:{type:String,required:true,maxlength:50000},source:{type:String,default:'ai'}},{timestamps:true});
+const profileSchema=new Schema({role:{type:String,required:true},experienceLevel:{type:String,enum:['Beginner','Intermediate','Advanced'],required:true},topics:{type:[String],required:true}},{timestamps:true});
+const practiceSchema=new Schema({profileId:{type:Schema.Types.ObjectId,ref:'InterviewProfile',required:true},questionsText:{type:String,required:true}},{timestamps:true});
+const reviewSchema=new Schema({profileId:{type:Schema.Types.ObjectId,ref:'InterviewProfile',required:true},question:{type:String,required:true},answer:{type:String,required:true},feedback:{type:String,required:true}},{timestamps:true});
+const rubricSchema=new Schema({title:{type:String,required:true},criteria:[{name:{type:String,required:true},description:{type:String,required:true}}],assignmentInstructions:{type:String,required:true}},{timestamps:true});
+const submissionSchema=new Schema({rubricId:{type:Schema.Types.ObjectId,ref:'Rubric',required:true},projectName:{type:String,required:true},summary:{type:String,required:true},codeExcerpt:{type:String,default:''},status:{type:String,enum:['pending','reviewed'],default:'pending'}},{timestamps:true});
+const projectReviewSchema=new Schema({submissionId:{type:Schema.Types.ObjectId,ref:'Submission',required:true},draftFeedback:{type:String,required:true},finalFeedback:{type:String,default:''},status:{type:String,enum:['draft','approved'],default:'draft'}},{timestamps:true});
+const model=(name,schema)=>mongoose.models[name]||mongoose.model(name,schema);
+export const StudyGoal=model('StudyGoal',goalSchema),StudyPlan=model('StudyPlan',planSchema),InterviewProfile=model('InterviewProfile',profileSchema),PracticeSet=model('PracticeSet',practiceSchema),AnswerReview=model('AnswerReview',reviewSchema),Rubric=model('Rubric',rubricSchema),Submission=model('Submission',submissionSchema),Review=model('Review',projectReviewSchema);

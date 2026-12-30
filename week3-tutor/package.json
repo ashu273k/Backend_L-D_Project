@@ -1,0 +1,19 @@
+{
+  "name": "week3-conversation-tutor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test",
+    "client:dev": "npm --prefix client run dev"
+  },
+  "dependencies": {
+    "@langchain/google": "^0.2.21",
+    "dotenv": "^16.4.5",
+    "express": "^5.3.0",
+    "mongoose": "^8.9.0",
+    "zod": "^4.6.7",
+    "langchain": "^1.6.12"
+  }
+}

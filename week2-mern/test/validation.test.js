@@ -1,0 +1,10 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{daysInclusive,parse,goal,profile,rubric,submission}from'../server/validate.js';
+const today=new Date('2026-12-30T10:00:00.000Z');
+test('inclusive calendar days',()=>assert.equal(daysInclusive(new Date('2027-01-03T00:00:00Z'),today),5));
+test('deadline today',()=>assert.equal(daysInclusive(new Date('2026-12-30T00:00:00Z'),today),1));
+test('past deadline rejected',()=>assert.throws(()=>daysInclusive(new Date('2026-12-29T00:00:00Z'),today)));
+test('31-day plan rejected',()=>assert.throws(()=>daysInclusive(new Date('2027-01-29T00:00:00Z'),today)));
+test('empty topics invalid',()=>assert.throws(()=>parse(goal,{title:'React',topics:[],deadline:today.toISOString(),hoursPerDay:1.5,proficiency:'Beginner'})));
+test('interview level invalid',()=>assert.throws(()=>parse(profile,{role:'SWE',topics:['JS'],experienceLevel:'Expert'})));
+test('rubric requires criteria',()=>assert.throws(()=>parse(rubric,{title:'Code review',assignmentInstructions:'Review',criteria:[]})));
+test('submission ID checked',()=>assert.throws(()=>parse(submission,{rubricId:'bad',projectName:'Demo',summary:'Example',codeExcerpt:''})));

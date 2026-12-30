@@ -21,13 +21,32 @@ A hands-on collection of backend AI engineering assignments based on the **[L&D 
 
 ---
 
+## New coursework implementations (feature branch)
+
+The original Assignment 01 and 02 source folders are preserved unchanged.
+
+| Week | Assignment | Implementation |
+|---|---|---|
+| 1 | 03 — AI Career Research Assistant | [03_Career_Research](./03_Career_Research) |
+| 1 | 04 — University Helpdesk Agent | [04_University_Helpdesk](./04_University_Helpdesk) |
+| 1 | 05 — Smart Expense Assistant | [05_Expense_Assistant](./05_Expense_Assistant) |
+| 1 | 06 — Shopping Advisor | [06_Shopping_Advisor](./06_Shopping_Advisor) |
+| 2 | 01 — Personalized Study Plan Generator | [week2-mern](./week2-mern) · Study tab |
+| 2 | 02 — Interview Preparation Workspace | [week2-mern](./week2-mern) · Interview tab |
+| 2 | 03 — Project Submission Review Dashboard | [week2-mern](./week2-mern) · Reviewer tab |
+| 3 | 01 — Memory-enabled Tutor | [week3-tutor](./week3-tutor) · Map mode |
+| 3 | 02 — Multi-conversation AI Chat UI | [week3-tutor](./week3-tutor) · React UI |
+| 3 | 03 — Persistent AI Conversation History | [week3-tutor](./week3-tutor) · Mongo mode |
+
+Each directory documents setup, HTTP contracts, limitations, and tests. No real API keys or production database URLs are committed. **Implementation is not equivalent to live verification**: offline test suites and service integrations require local dependency installation; running Gemini/Tavily and MongoDB acceptance checks requires configured credentials/services and sanitized evidence. Week 1 agent tool calls should be inspected in terminal traces during evaluation. These projects use synthetic classroom data and are **not ready for public unauthenticated deployment**.
+
 ## Progress
 
 | Week | Theme | Status |
 | :---: | --- | :---: |
-| 1 | Gemini SDK, LangChain, search, tools and agents | 🟡 In Progress |
-| 2 | Full-stack AI apps, MongoDB and workflows | ⚪ Upcoming |
-| 3 | Conversation memory and persistent chat history | ⚪ Upcoming |
+| 1 | Gemini SDK, LangChain, search, tools and agents | 🟡 Implemented; live verification pending |
+| 2 | Full-stack AI apps, MongoDB and workflows | 🟡 Implemented; live verification pending |
+| 3 | Conversation memory and persistent chat history | 🟡 Implemented; live verification pending |
 
 ---
 
